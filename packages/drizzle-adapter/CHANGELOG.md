@@ -1,5 +1,14 @@
 # @better-auth/drizzle-adapter
 
+## 1.6.12
+
+### Patch Changes
+
+- [#9665](https://github.com/better-auth/better-auth/pull/9665) [`5190c26`](https://github.com/better-auth/better-auth/commit/5190c2658f0827b533e7006e95587317ea8cb0cc) Thanks [@kgarg2468](https://github.com/kgarg2468)! - Replace unsafe MySQL insert-return fallback with a robust cascading strategy (ID lookup, LAST_INSERT_ID for serial, unique column match, full-field match) wrapped in a transaction. Emits a one-time startup warning when MySQL is used with generateId: false.
+
+- Updated dependencies [[`04303a9`](https://github.com/better-auth/better-auth/commit/04303a92acd6fd3cf9d5f5ab5901255e67526ad3)]:
+  - @better-auth/core@1.6.12
+
 ## 1.6.11
 
 ### Patch Changes

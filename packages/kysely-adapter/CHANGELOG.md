@@ -1,5 +1,18 @@
 # @better-auth/kysely-adapter
 
+## 1.6.12
+
+### Patch Changes
+
+- [#9615](https://github.com/better-auth/better-auth/pull/9615) [`160d132`](https://github.com/better-auth/better-auth/commit/160d132752b2e540cea8f9c2d2c57307b96867a4) Thanks [@bytaesu](https://github.com/bytaesu)! - Fix the bundled SQLite introspectors (`BunSqliteDialect`, `NodeSqliteDialect`) so that tables are no longer reported as views. The introspector queries only rows where `type = 'table'`, but each `TableMetadata` was returned with `isView: true`. Consumers that branch on `isView` (CLI codegen, schema diffing) now see the correct value.
+
+- [#9665](https://github.com/better-auth/better-auth/pull/9665) [`5190c26`](https://github.com/better-auth/better-auth/commit/5190c2658f0827b533e7006e95587317ea8cb0cc) Thanks [@kgarg2468](https://github.com/kgarg2468)! - Replace unsafe MySQL insert-return fallback with a robust cascading strategy (ID lookup, LAST_INSERT_ID for serial, unique column match, full-field match) wrapped in a transaction. Emits a one-time startup warning when MySQL is used with generateId: false.
+
+- [#9683](https://github.com/better-auth/better-auth/pull/9683) [`04303a9`](https://github.com/better-auth/better-auth/commit/04303a92acd6fd3cf9d5f5ab5901255e67526ad3) Thanks [@yb175](https://github.com/yb175)! - Widen Kysely peer dependency ranges to support both 0.28.x and 0.29.x.
+
+- Updated dependencies [[`04303a9`](https://github.com/better-auth/better-auth/commit/04303a92acd6fd3cf9d5f5ab5901255e67526ad3)]:
+  - @better-auth/core@1.6.12
+
 ## 1.6.11
 
 ### Patch Changes
